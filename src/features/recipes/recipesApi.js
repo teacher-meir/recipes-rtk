@@ -12,6 +12,32 @@ export const recipesApi = createApi({
     getRecipeById: builder.query({
       query: (id) => "/recipes/" + id,
     }),
+    updateRecipe: builder.mutation({
+      query: ({ id, ...patch }) => ({
+        url: "/recipes/" + id,
+        method: "PUT",
+        body: patch,
+      }),
+
+      async onQueryStarted(
+        { id, ...patch },
+        { dispatch, queryFulfilled }
+      ) {
+        // עדכון מיידי, לפני שהשרת ענה
+        const patchResult = dispatch(
+          recipesApi.util.updateQueryData(
+            "getRecipeById", id, (draft) => {
+              Object.assign(draft, patch);
+            }
+          )
+        );
+        try {
+          await queryFulfilled; // ממתינות לשרת
+        } catch {
+          patchResult.undo(); // נכשל: חזרה אחורה
+        }
+      },
+    }),
     addRecipe: builder.mutation({
       query: (recipe) => ({
         url: "/recipes/add",
@@ -27,4 +53,5 @@ export const {
   useGetRecipesQuery,
   useGetRecipeByIdQuery,
   useAddRecipeMutation,
+  useUpdateRecipeMutation,
 } = recipesApi;

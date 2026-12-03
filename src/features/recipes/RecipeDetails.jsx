@@ -1,4 +1,5 @@
 import { useGetRecipeByIdQuery } from "./recipesApi";
+import RenameRecipe from "./RenameRecipe";
 
 export default function RecipeDetails({ id, onClose }) {
   const { data, isLoading, isFetching, isError } =
@@ -10,6 +11,7 @@ export default function RecipeDetails({ id, onClose }) {
   return (
     <section>
       <h2>{data.name}</h2>
+      <RenameRecipe recipe={data} />
       {isFetching && <small>מרעננת...</small>}
       <p>{data.prepTimeMinutes} דקות, קושי: {data.difficulty}</p>
       <ul>
