@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useGetRecipesQuery } from "./recipesApi";
 import RecipeDetails from "./RecipeDetails";
+import AddRecipeForm from "./AddRecipeForm";
 
 export default function RecipesPage() {
   const { data, isLoading, isError } = useGetRecipesQuery();
@@ -12,6 +13,7 @@ export default function RecipesPage() {
   return (
     <main>
       <h1>מתכונים</h1>
+      <AddRecipeForm />
       <ul>
         {data.recipes.map((r) => (
           <li key={r.id}>
