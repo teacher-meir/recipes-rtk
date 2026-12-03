@@ -5,6 +5,7 @@ export default function RecipeDetails({ id, onClose }) {
 
   if (loading) return <p>טוענת מתכון...</p>;
   if (error) return <p>שגיאה: {error}</p>;
+  if (!data) return null;
 
   return (
     <section>
@@ -12,8 +13,8 @@ export default function RecipeDetails({ id, onClose }) {
       <p>{data.prepTimeMinutes} דקות הכנה, רמת קושי: {data.difficulty}</p>
       <h3>מצרכים</h3>
       <ul>
-        {data.ingredients.map((i) => (
-          <li key={i}>{i}</li>
+        {data.ingredients.map((i, index) => (
+          <li key={`${i}-${index}`}>{i}</li>
         ))}
       </ul>
       <button onClick={onClose}>סגירה</button>

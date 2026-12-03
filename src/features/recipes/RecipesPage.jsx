@@ -8,6 +8,7 @@ export default function RecipesPage() {
 
   if (loading) return <p>טוענת...</p>;
   if (error) return <p>שגיאה: {error}</p>;
+  if (!data) return null;
 
   return (
     <main>
