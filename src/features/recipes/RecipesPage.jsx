@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { useFetch } from "../../common/hooks/useFetch";
+import { useGetRecipesQuery } from "./recipesApi";
 import RecipeDetails from "./RecipeDetails";
 
 export default function RecipesPage() {
-  const { data, loading, error } = useFetch("https://dummyjson.com/recipes?limit=12");
+  const { data, isLoading, isError } = useGetRecipesQuery();
   const [selectedId, setSelectedId] = useState(null);
 
-  if (loading) return <p>טוענת...</p>;
-  if (error) return <p>שגיאה: {error}</p>;
+  if (isLoading) return <p>טוענת...</p>;
+  if (isError) return <p>שגיאה בטעינת המתכונים</p>;
 
   return (
     <main>
